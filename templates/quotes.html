@@ -1,0 +1,37 @@
+﻿{% extends "base.html" %}
+{% block title %}Orçamentos | Orçamentos PDF{% endblock %}
+{% block content %}
+  <section class="section-heading">
+    <div>
+      <p class="eyebrow">Orçamentos</p>
+      <h2>Lista de propostas comerciais com acesso rápido ao PDF.</h2>
+    </div>
+    <a class="button primary" href="{{ url_for('quote_create') }}">Novo orçamento</a>
+  </section>
+
+  <section class="grid">
+    {% for quote in quotes %}
+      <article class="panel">
+        <div class="panel-header">
+          <div>
+            <h3>{{ quote.quote_number }}</h3>
+            <p>{{ quote.title }}</p>
+          </div>
+          <span class="badge">{{ quote.status }}</span>
+        </div>
+        <p>Emitido em {{ quote.issue_date|date_br }}</p>
+        <p>Validade até {{ quote.valid_until|date_br }}</p>
+        <p><strong>Total:</strong> {{ quote.total|currency_br }}</p>
+        <div class="button-row">
+          <a class="button" href="{{ url_for('quote_detail', quote_id=quote.id) }}">Detalhes</a>
+          <a class="button primary" href="{{ url_for('quote_pdf', quote_id=quote.id) }}">Baixar PDF</a>
+        </div>
+      </article>
+    {% else %}
+      <article class="panel">
+        <h3>Nenhum orçamento cadastrado</h3>
+        <p>Crie a primeira proposta comercial para ver o PDF em ação.</p>
+      </article>
+    {% endfor %}
+  </section>
+{% endblock %}

@@ -1,0 +1,75 @@
+﻿{% extends "base.html" %}
+{% block title %}Orçamento | Orçamentos PDF{% endblock %}
+{% block content %}
+  <section class="section-heading">
+    <div>
+      <p class="eyebrow">Detalhes do orçamento</p>
+      <h2>{{ quote.quote_number }} · {{ quote.title }}</h2>
+      <p>{{ client.name }} · validade até {{ quote.valid_until|date_br }}</p>
+    </div>
+    <div class="button-row">
+      <a class="button" href="{{ url_for('quotes') }}">Voltar</a>
+      <a class="button primary" href="{{ url_for('quote_pdf', quote_id=quote.id) }}">Baixar PDF</a>
+    </div>
+  </section>
+
+  <section class="grid two">
+    <article class="panel">
+      <h3>Resumo comercial</h3>
+      <p><strong>Status:</strong> {{ quote.status }}</p>
+      <p><strong>Emissão:</strong> {{ quote.issue_date|date_br }}</p>
+      <p><strong>Validade:</strong> {{ quote.valid_until|date_br }}</p>
+      <p><strong>Responsável:</strong> {{ quote.seller_name }}</p>
+      <p><strong>Descrição:</strong> {{ quote.description or "Sem descrição resumida." }}</p>
+      <p><strong>Escopo:</strong> {{ quote.scope or "Sem escopo detalhado." }}</p>
+    </article>
+
+    <article class="panel">
+      <h3>Condições</h3>
+      <p><strong>Pagamento:</strong> {{ quote.payment_terms or "A definir." }}</p>
+      <p><strong>Prazo:</strong> {{ quote.delivery_time or "A combinar." }}</p>
+      <p><strong>Garantia:</strong> {{ quote.warranty or "Conforme legislação." }}</p>
+      <p><strong>Observações:</strong> {{ quote.notes or "Sem observações." }}</p>
+    </article>
+  </section>
+
+  <section class="panel">
+    <div class="panel-header">
+      <h3>Itens</h3>
+      <span class="badge">{{ quote.items|length }} item(ns)</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Descrição</th>
+            <th>Qtd.</th>
+            <th>Un.</th>
+            <th>Valor unitário</th>
+            <th>Desconto</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in quote.items %}
+            <tr>
+              <td>{{ item.description }}</td>
+              <td>{{ item.quantity }}</td>
+              <td>{{ item.unit }}</td>
+              <td>{{ item.unit_price|currency_br }}</td>
+              <td>{{ item.discount|currency_br }}</td>
+              <td>{{ item.line_total|currency_br }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div class="totals">
+      <p>Subtotal <strong>{{ quote.subtotal|currency_br }}</strong></p>
+      <p>Desconto geral <strong>{{ quote.discount_amount|currency_br }}</strong></p>
+      <p>Frete <strong>{{ quote.shipping_amount|currency_br }}</strong></p>
+      <p>Impostos <strong>{{ quote.tax_amount|currency_br }}</strong></p>
+      <p class="grand-total">Total <strong>{{ quote.total|currency_br }}</strong></p>
+    </div>
+  </section>
+{% endblock %}

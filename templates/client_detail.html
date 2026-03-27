@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Cliente | Orçamentos PDF{% endblock %}
+{% block content %}
+  <section class="section-heading">
+    <div>
+      <p class="eyebrow">Cadastro do cliente</p>
+      <h2>{{ client.name }}</h2>
+      <p>{{ client.trade_name or "Sem nome fantasia" }} · {{ client.document }}</p>
+    </div>
+    <a class="button primary" href="{{ url_for('quote_create') }}">Novo orçamento</a>
+  </section>
+
+  <section class="grid two">
+    <article class="panel">
+      <h3>Dados principais</h3>
+      <p><strong>Tipo:</strong> {{ client.client_type }}</p>
+      <p><strong>Status:</strong> {{ client.status }}</p>
+      <p><strong>Contato:</strong> {{ client.contact_name or "-" }}</p>
+      <p><strong>Cargo:</strong> {{ client.contact_role or "-" }}</p>
+      <p><strong>Telefone:</strong> {{ client.phone or "-" }}</p>
+      <p><strong>WhatsApp:</strong> {{ client.whatsapp or "-" }}</p>
+      <p><strong>E-mail:</strong> {{ client.email or "-" }}</p>
+      <p><strong>Preferência:</strong> {{ client.contact_preference }}</p>
+    </article>
+
+    <article class="panel">
+      <h3>Endereço e observações</h3>
+      <p>
+        {{ client.street }}, {{ client.number }}
+        {% if client.complement %} - {{ client.complement }}{% endif %}
+      </p>
+      <p>{{ client.district }} - {{ client.city }}/{{ client.state }}</p>
+      <p>CEP {{ client.postal_code }}</p>
+      <p><strong>Observações:</strong> {{ client.notes or "Sem observações." }}</p>
+    </article>
+  </section>
+
+  <section class="panel">
+    <div class="panel-header">
+      <h3>Histórico de orçamentos</h3>
+    </div>
+    {% for quote in quotes %}
+      <a class="list-card" href="{{ url_for('quote_detail', quote_id=quote.id) }}">
+        <div>
+          <strong>{{ quote.quote_number }}</strong>
+          <span>{{ quote.title }}</span>
+        </div>
+        <small>{{ quote.total|currency_br }}</small>
+      </a>
+    {% else %}
+      <p>Este cliente ainda não possui orçamentos cadastrados.</p>
+    {% endfor %}
+  </section>
+{% endblock %}

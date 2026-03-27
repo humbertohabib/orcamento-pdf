@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Orçamentos PDF{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <aside class="sidebar">
+        <div>
+          <p class="eyebrow">MVP Render Ready</p>
+          <h1>{{ company.name }}</h1>
+          <p class="sidebar-copy">
+            Plataforma enxuta para cadastrar clientes, estruturar propostas e gerar
+            PDFs com visual comercial.
+          </p>
+        </div>
+
+        <nav class="menu">
+          <a href="{{ url_for('dashboard') }}">Dashboard</a>
+          <a href="{{ url_for('clients') }}">Clientes</a>
+          <a href="{{ url_for('client_create') }}">Novo cliente</a>
+          <a href="{{ url_for('quotes') }}">Orçamentos</a>
+          <a href="{{ url_for('quote_create') }}">Novo orçamento</a>
+        </nav>
+
+        <div class="sidebar-card">
+          <p><strong>Empresa modelo</strong></p>
+          <p>{{ company.document }}</p>
+          <p>{{ company.phone }}</p>
+          <p>{{ company.email }}</p>
+        </div>
+      </aside>
+
+      <main class="content">
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+    <script src="{{ url_for('static', filename='js/quote-form.js') }}"></script>
+  </body>
+</html>

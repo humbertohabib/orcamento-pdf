@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | Orçamentos PDF{% endblock %}
+{% block content %}
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Central comercial</p>
+      <h2>Controle clientes e transforme propostas em PDF no mesmo fluxo.</h2>
+      <p>
+        O MVP foi pensado para funcionar bem em celular, notebook e desktop, com foco
+        em cadastro rápido e emissão de orçamento com aparência profissional.
+      </p>
+    </div>
+    <div class="hero-actions">
+      <a class="button primary" href="{{ url_for('quote_create') }}">Criar orçamento</a>
+      <a class="button" href="{{ url_for('client_create') }}">Cadastrar cliente</a>
+    </div>
+  </section>
+
+  <section class="stats-grid">
+    <article class="stat-card">
+      <span>Total de clientes</span>
+      <strong>{{ stats.clients }}</strong>
+    </article>
+    <article class="stat-card">
+      <span>Total de orçamentos</span>
+      <strong>{{ stats.quotes }}</strong>
+    </article>
+    <article class="stat-card">
+      <span>Orçamentos enviados</span>
+      <strong>{{ stats.sent_quotes }}</strong>
+    </article>
+    <article class="stat-card">
+      <span>Orçamentos aprovados</span>
+      <strong>{{ stats.approved_quotes }}</strong>
+    </article>
+  </section>
+
+  <section class="grid two">
+    <article class="panel">
+      <div class="panel-header">
+        <h3>Clientes recentes</h3>
+        <a href="{{ url_for('clients') }}">Ver todos</a>
+      </div>
+      {% for client in clients %}
+        <a class="list-card" href="{{ url_for('client_detail', client_id=client.id) }}">
+          <div>
+            <strong>{{ client.name }}</strong>
+            <span>{{ client.document }}</span>
+          </div>
+          <small>{{ client.city }}/{{ client.state }}</small>
+        </a>
+      {% endfor %}
+    </article>
+
+    <article class="panel">
+      <div class="panel-header">
+        <h3>Orçamentos recentes</h3>
+        <a href="{{ url_for('quotes') }}">Ver todos</a>
+      </div>
+      {% for quote in quotes %}
+        <a class="list-card" href="{{ url_for('quote_detail', quote_id=quote.id) }}">
+          <div>
+            <strong>{{ quote.quote_number }}</strong>
+            <span>{{ quote.title }}</span>
+          </div>
+          <small>{{ quote.total|currency_br }}</small>
+        </a>
+      {% endfor %}
+    </article>
+  </section>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Clientes | Orçamentos PDF{% endblock %}
+{% block content %}
+  <section class="section-heading">
+    <div>
+      <p class="eyebrow">Cadastro de clientes</p>
+      <h2>Base comercial com campos prontos para orçamento e contato.</h2>
+    </div>
+    <a class="button primary" href="{{ url_for('client_create') }}">Novo cliente</a>
+  </section>
+
+  <form class="search-bar" method="get">
+    <input
+      type="search"
+      name="q"
+      value="{{ search }}"
+      placeholder="Buscar por nome, fantasia ou documento"
+    />
+    <button class="button" type="submit">Buscar</button>
+  </form>
+
+  <section class="grid">
+    {% for client in clients %}
+      <article class="panel">
+        <div class="panel-header">
+          <div>
+            <h3>{{ client.name }}</h3>
+            <p>{{ client.trade_name or "Sem nome fantasia" }}</p>
+          </div>
+          <span class="badge">{{ client.status }}</span>
+        </div>
+        <p>{{ client.document }}</p>
+        <p>{{ client.contact_name }}{% if client.contact_role %} · {{ client.contact_role }}{% endif %}</p>
+        <p>{{ client.phone }}{% if client.whatsapp %} · {{ client.whatsapp }}{% endif %}</p>
+        <p>{{ client.city }}/{{ client.state }}</p>
+        <a class="button" href="{{ url_for('client_detail', client_id=client.id) }}">Ver cadastro</a>
+      </article>
+    {% else %}
+      <article class="panel">
+        <h3>Nenhum cliente encontrado</h3>
+        <p>Cadastre o primeiro cliente para começar a emitir orçamentos.</p>
+      </article>
+    {% endfor %}
+  </section>
+{% endblock %}
